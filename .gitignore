@@ -1,0 +1,24 @@
+# .NET build and test output
+[Bb]in/
+[Oo]bj/
+[Tt]est[Rr]esults/
+*.nupkg
+*.snupkg
+
+# IDE and operating system files
+.vs/
+.idea/
+*.user
+*.suo
+*.sln.iml
+.DS_Store
+Thumbs.db
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+!.env.sample
+appsettings.Local.json
+appsettings.*.Local.json
+*.pubxml.user
