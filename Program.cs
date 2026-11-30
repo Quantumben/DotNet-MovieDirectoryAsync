@@ -85,6 +85,14 @@ builder.Services.AddScoped<IMovieService, MovieService>();
 
 var app = builder.Build();
 
+await using (var scope = app.Services.CreateAsyncScope())
+{
+    await IdentitySeeder.SeedAsync(
+        scope.ServiceProvider,
+        app.Configuration,
+        app.Environment.IsDevelopment());
+}
+
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Error");
