@@ -53,6 +53,8 @@ namespace MovieDirectoryAsync.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("Title");
+
                     b.ToTable("Movies");
                 });
 #pragma warning restore 612, 618
