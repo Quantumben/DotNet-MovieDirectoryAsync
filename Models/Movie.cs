@@ -24,6 +24,8 @@ namespace MovieDirectoryAsync.Models
         [MaxLength(100)]
         public string? Director { get; set; }
 
+        [Range(1, 1000)]
+        [Display(Name = "Duration (Minutes)")]
         public int? DurationInMinutes { get; set; }
     }
 }
