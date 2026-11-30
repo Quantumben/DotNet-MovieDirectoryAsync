@@ -1,0 +1,38 @@
+@page "{id:int}"
+@model MovieDirectoryAsync.Pages.Movies.DetailsModel
+
+@{
+    ViewData["Title"] = "Movie Details";
+}
+
+<h1>@Model.Movie.Title</h1>
+
+<dl class="row">
+
+    <dt class="col-sm-3">Genre</dt>
+    <dd class="col-sm-9">@Model.Movie.Genre</dd>
+
+    <dt class="col-sm-3">Release Year</dt>
+    <dd class="col-sm-9">@Model.Movie.ReleaseYear</dd>
+
+    <dt class="col-sm-3">Description</dt>
+    <dd class="col-sm-9">@Model.Movie.Description</dd>
+
+    <dt class="col-sm-3">Date Added (UTC)</dt>
+
+    <dd class="col-sm-9">
+        @Model.Movie.CreatedAt.ToString("dd MMM yyyy")
+    </dd>
+
+</dl>
+
+<a asp-page="Edit"
+   asp-route-id="@Model.Movie.Id"
+   class="btn btn-warning">
+    Edit
+</a>
+
+<a asp-page="Index"
+   class="btn btn-secondary">
+    Back to Movies
+</a>

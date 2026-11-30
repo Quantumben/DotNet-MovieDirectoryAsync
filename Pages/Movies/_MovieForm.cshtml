@@ -1,0 +1,71 @@
+@model MovieDirectoryAsync.DTOs.MovieInput
+
+<div asp-validation-summary="ModelOnly"
+     class="text-danger">
+</div>
+
+<div class="mb-3">
+
+    <label asp-for="Title"></label>
+
+    <input asp-for="Title"
+           class="form-control" />
+
+    <span asp-validation-for="Title"
+          class="text-danger">
+    </span>
+
+</div>
+
+<div class="mb-3">
+
+    <label asp-for="Genre"></label>
+
+    <select asp-for="Genre"
+            class="form-select">
+
+        <option value="">Select Genre</option>
+
+        <option>Action</option>
+        <option>Adventure</option>
+        <option>Animation</option>
+        <option>Comedy</option>
+        <option>Drama</option>
+        <option>Science Fiction</option>
+        <option>Documentary</option>
+
+    </select>
+
+    <span asp-validation-for="Genre"
+          class="text-danger">
+    </span>
+
+</div>
+
+<div class="mb-3">
+
+    <label asp-for="ReleaseYear"></label>
+
+    <input asp-for="ReleaseYear"
+           class="form-control" />
+
+    <span asp-validation-for="ReleaseYear"
+          class="text-danger">
+    </span>
+
+</div>
+
+<div class="mb-3">
+
+    <label asp-for="Description"></label>
+
+    <textarea asp-for="Description"
+              class="form-control"
+              rows="4">
+    </textarea>
+
+    <span asp-validation-for="Description"
+          class="text-danger">
+    </span>
+
+</div>

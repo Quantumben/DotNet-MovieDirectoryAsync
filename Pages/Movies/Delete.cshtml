@@ -1,0 +1,34 @@
+@page "{id:int}"
+@model MovieDirectoryAsync.Pages.Movies.DeleteModel
+
+@{
+    ViewData["Title"] = "Delete Movie";
+}
+
+<h1>Delete Movie</h1>
+
+<div class="alert alert-warning">
+
+    Are you sure you want to delete
+
+    <strong>@Model.Movie.Title</strong>?
+
+</div>
+
+<p>Genre: @Model.Movie.Genre</p>
+
+<p>Release Year: @Model.Movie.ReleaseYear</p>
+
+<form method="post">
+
+    <button type="submit"
+            class="btn btn-danger">
+        Confirm Delete
+    </button>
+
+    <a asp-page="Index"
+       class="btn btn-secondary">
+        Cancel
+    </a>
+
+</form>

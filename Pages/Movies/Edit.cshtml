@@ -1,0 +1,28 @@
+@page "{id:int}"
+@model MovieDirectoryAsync.Pages.Movies.EditModel
+
+@{
+    ViewData["Title"] = "Edit Movie";
+}
+
+<h1>Edit Movie</h1>
+
+<form method="post">
+
+    <partial name="_MovieForm" for="Input" />
+
+    <button type="submit"
+            class="btn btn-primary">
+        Update Movie
+    </button>
+
+    <a asp-page="Index"
+       class="btn btn-secondary">
+        Cancel
+    </a>
+
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
