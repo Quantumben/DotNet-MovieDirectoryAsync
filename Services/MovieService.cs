@@ -1,59 +1,60 @@
-using MovieDirectory.Models;
-using MovieDirectory.DTOs;
-using MovieDirectory.Repositories;
+using MovieDirectoryAsync.DTOs;
+using MovieDirectoryAsync.Models;
+using MovieDirectoryAsync.Repositories;
 
-namespace MovieDirectory.Services;
-
-public class MovieService : IMovieService
+namespace MovieDirectoryAsync.Services
 {
-    private readonly IMovieRepository _repository;
-
-    public MovieService(IMovieRepository repository)
+    public class MovieService : IMovieService
     {
-        _repository = repository;
-    }
+        private readonly IMovieRepository _repository;
 
-    public async Task<List<Movie>> GetAllAsync(string? searchTerm = null)
-    {
-        return await _repository.GetAllAsync(
-            searchTerm?.Trim());
-    }
-
-    public async Task<Movie?> GetByIdAsync(int id)
-    {
-        return await _repository.GetByIdAsync(id);
-    }
-
-    public async Task AddAsync(MovieInput input)
-    {
-        var movie = new Movie
+        public MovieService(IMovieRepository repository)
         {
-            Title = input.Title.Trim(),
-            Genre = input.Genre.Trim(),
-            ReleaseYear = input.ReleaseYear,
-            Description = input.Description.Trim(),
-            CreatedAt = DateTime.UtcNow
-        };
+            _repository = repository;
+        }
 
-        await _repository.AddAsync(movie);
-    }
-
-    public async Task<bool> UpdateAsync(int id, MovieInput input)
-    {
-        var movie = new Movie
+        public async Task<List<Movie>> GetAllAsync(string? searchTerm = null)
         {
-            Id = id,
-            Title = input.Title.Trim(),
-            Genre = input.Genre.Trim(),
-            ReleaseYear = input.ReleaseYear,
-            Description = input.Description.Trim()
-        };
+            return await _repository.GetAllAsync(
+                searchTerm?.Trim());
+        }
 
-        return await _repository.UpdateAsync(movie);
-    }
+        public async Task<Movie?> GetByIdAsync(int id)
+        {
+            return await _repository.GetByIdAsync(id);
+        }
 
-    public async Task<bool> DeleteAsync(int id)
-    {
-        return await _repository.DeleteAsync(id);
+        public async Task AddAsync(MovieInput input)
+        {
+            var movie = new Movie
+            {
+                Title = input.Title.Trim(),
+                Genre = input.Genre.Trim(),
+                ReleaseYear = input.ReleaseYear,
+                Description = input.Description.Trim(),
+                CreatedAt = DateTime.UtcNow
+            };
+
+            await _repository.AddAsync(movie);
+        }
+
+        public async Task<bool> UpdateAsync(int id, MovieInput input)
+        {
+            var movie = new Movie
+            {
+                Id = id,
+                Title = input.Title.Trim(),
+                Genre = input.Genre.Trim(),
+                ReleaseYear = input.ReleaseYear,
+                Description = input.Description.Trim()
+            };
+
+            return await _repository.UpdateAsync(movie);
+        }
+
+        public async Task<bool> DeleteAsync(int id)
+        {
+            return await _repository.DeleteAsync(id);
+        }
     }
 }

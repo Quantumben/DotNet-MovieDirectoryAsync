@@ -1,13 +1,14 @@
 using Microsoft.EntityFrameworkCore;
-using MovieDirectory.Models;
+using MovieDirectoryAsync.Models;
 
-namespace MovieDirectory.Data;
-
-public class ApplicationDbContext : DbContext
+namespace MovieDirectoryAsync.Data
 {
-    public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options): base(options)
+    public class ApplicationDbContext : DbContext
     {
-    }
+        public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options): base(options)
+        {
+        }
 
-    public DbSet<Movie> Movies => Set<Movie>();
+        public DbSet<Movie> Movies => Set<Movie>();
+    }
 }

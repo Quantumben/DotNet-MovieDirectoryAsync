@@ -1,23 +1,24 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace MovieDirectory.Models;
-
-public class Movie
+namespace MovieDirectoryAsync.Models
 {
-    public int Id { get; set; }
+    public class Movie
+    {
+        public int Id { get; set; }
 
-    [Required]
-    [MaxLength(100)]
-    public string Title { get; set; } = "";
+        [Required]
+        [MaxLength(100)]
+        public string Title { get; set; } = "";
 
-    [Required]
-    [MaxLength(50)]
-    public string Genre { get; set; } = "";
+        [Required]
+        [MaxLength(50)]
+        public string Genre { get; set; } = "";
 
-    public int ReleaseYear { get; set; }
+        public int ReleaseYear { get; set; }
 
-    [MaxLength(1000)]
-    public string Description { get; set; } = "";
+        [MaxLength(1000)]
+        public string Description { get; set; } = "";
 
-    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+    }
 }

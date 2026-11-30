@@ -1,17 +1,18 @@
-using MovieDirectory.Models;
+using MovieDirectoryAsync.Models;
 
-namespace MovieDirectory.Repositories;
-
-public interface IMovieRepository
+namespace MovieDirectoryAsync.Repositories
 {
-    Task<List<Movie>> GetAllAsync(
-        string? searchTerm = null);
+    public interface IMovieRepository
+    {
+        Task<List<Movie>> GetAllAsync(
+            string? searchTerm = null);
 
-    Task<Movie?> GetByIdAsync(int id);
+        Task<Movie?> GetByIdAsync(int id);
 
-    Task AddAsync(Movie movie);
+        Task AddAsync(Movie movie);
 
-    Task<bool> UpdateAsync(Movie movie);
+        Task<bool> UpdateAsync(Movie movie);
 
-    Task<bool> DeleteAsync(int id);
+        Task<bool> DeleteAsync(int id);
+    }
 }

@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
-using MovieDirectory.Data;
-using MovieDirectory.Repositories;
-using MovieDirectory.Services;
+using MovieDirectoryAsync.Data;
+using MovieDirectoryAsync.Repositories;
+using MovieDirectoryAsync.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 

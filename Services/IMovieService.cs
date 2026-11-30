@@ -1,17 +1,18 @@
-using MovieDirectory.Models;
-using MovieDirectory.DTOs;
+using MovieDirectoryAsync.DTOs;
+using MovieDirectoryAsync.Models;
 
-namespace MovieDirectory.Services;
-
-public interface IMovieService
+namespace MovieDirectoryAsync.Services
 {
-    Task<List<Movie>> GetAllAsync(string? searchTerm = null);
+    public interface IMovieService
+    {
+        Task<List<Movie>> GetAllAsync(string? searchTerm = null);
 
-    Task<Movie?> GetByIdAsync(int id);
+        Task<Movie?> GetByIdAsync(int id);
 
-    Task AddAsync(MovieInput input);
+        Task AddAsync(MovieInput input);
 
-    Task<bool> UpdateAsync(int id, MovieInput input);
+        Task<bool> UpdateAsync(int id, MovieInput input);
 
-    Task<bool> DeleteAsync(int id);
+        Task<bool> DeleteAsync(int id);
+    }
 }
