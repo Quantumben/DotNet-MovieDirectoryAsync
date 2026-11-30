@@ -20,5 +20,10 @@ namespace MovieDirectoryAsync.Models
         public string Description { get; set; } = "";
 
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+
+        [MaxLength(100)]
+        public string? Director { get; set; }
+
+        public int? DurationInMinutes { get; set; }
     }
 }
