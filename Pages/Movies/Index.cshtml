@@ -47,52 +47,16 @@
         No movies found.
     </div>
 }
-else
-{
-    <table class="table table-striped">
 
-        <thead>
-            <tr>
-                <th>Title</th>
-                <th>Genre</th>
-                <th>Year</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
+<div class="row g-3">
 
-        <tbody>
+    @foreach (var movie in Model.Movies)
+    {
+        <div class="col-md-4">
 
-            @foreach (var movie in Model.Movies)
-            {
-                <tr>
-                    <td>@movie.Title</td>
-                    <td>@movie.Genre</td>
-                    <td>@movie.ReleaseYear</td>
+            <partial name="_MovieCard"
+                     model="movie" />
 
-                    <td>
-                        <a asp-page="Details"
-                           asp-route-id="@movie.Id">
-                            Details
-                        </a>
-
-                        |
-
-                        <a asp-page="Edit"
-                           asp-route-id="@movie.Id">
-                            Edit
-                        </a>
-
-                        |
-
-                        <a asp-page="Delete"
-                           asp-route-id="@movie.Id">
-                            Delete
-                        </a>
-                    </td>
-                </tr>
-            }
-
-        </tbody>
-
-    </table>
-}
+        </div>
+    }
+</div>
